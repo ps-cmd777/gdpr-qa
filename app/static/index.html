@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GDPR Q&A — cited answers from the regulation text</title>
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel-2: #1c2129; --border: #2d333b;
+    --text: #e6edf3; --muted: #8b949e; --accent: #4c8dff; --accent-soft: #1f3a5f;
+    --ok: #3fb950; --warn: #d29922; --bad: #f85149; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f6f8fa; --panel: #ffffff; --panel-2: #f0f3f6; --border: #d8dee4;
+      --text: #1f2328; --muted: #59636e; --accent: #0969da; --accent-soft: #ddeaff;
+      --ok: #1a7f37; --warn: #9a6700; --bad: #cf222e;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--bg); color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 80px; }
+  header { margin-bottom: 28px; }
+  header h1 { font-size: 22px; font-weight: 650; letter-spacing: -0.2px; }
+  header h1 .eu { color: var(--accent); }
+  header p { color: var(--muted); margin-top: 4px; font-size: 14px; }
+  header p code { font-family: var(--mono); font-size: 12.5px; background: var(--panel-2); padding: 1px 6px; border-radius: 4px; }
+
+  .ask-box { display: flex; gap: 10px; }
+  .ask-box input {
+    flex: 1; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 13px 16px; font-size: 15px; outline: none; transition: border-color .15s;
+  }
+  .ask-box input:focus { border-color: var(--accent); }
+  .ask-box button {
+    background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 0 22px;
+    font-size: 15px; font-weight: 600; cursor: pointer; transition: opacity .15s;
+  }
+  .ask-box button:disabled { opacity: .45; cursor: default; }
+
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .examples button {
+    background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+    border-radius: 999px; padding: 5px 13px; font-size: 12.5px; cursor: pointer; transition: all .15s;
+  }
+  .examples button:hover { color: var(--text); border-color: var(--accent); }
+
+  .result { display: none; grid-template-columns: 1fr 300px; gap: 18px; margin-top: 28px; }
+  .result.active { display: grid; }
+  @media (max-width: 800px) { .result.active { grid-template-columns: 1fr; } }
+
+  .answer-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px 24px; min-height: 140px; }
+  .answer-panel .label { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .answer-text { white-space: pre-wrap; }
+  .answer-text .cite {
+    font-family: var(--mono); font-size: 12px; background: var(--accent-soft); color: var(--accent);
+    border-radius: 5px; padding: 1px 6px; white-space: nowrap;
+  }
+  .cursor { display: inline-block; width: 8px; height: 16px; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .verdict { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: none; flex-wrap: wrap; gap: 8px; }
+  .badge { font-size: 12px; font-weight: 600; border-radius: 6px; padding: 3px 10px; }
+  .badge.ok { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+  .badge.warn { background: color-mix(in srgb, var(--warn) 15%, transparent); color: var(--warn); }
+  .badge.bad { background: color-mix(in srgb, var(--bad) 15%, transparent); color: var(--bad); }
+
+  .sources h3 { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-bottom: 10px; }
+  .source-card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px; margin-bottom: 8px; animation: rise .25s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(4px); } }
+  .source-card .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .source-card .art { font-weight: 650; font-size: 13.5px; }
+  .source-card .score { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .source-card .meter { height: 3px; background: var(--panel-2); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .source-card .meter i { display: block; height: 100%; background: var(--accent); border-radius: 2px; }
+  .source-card .page { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
+
+  .error-box { display: none; margin-top: 28px; background: color-mix(in srgb, var(--bad) 8%, var(--panel)); border: 1px solid color-mix(in srgb, var(--bad) 40%, var(--border)); border-radius: 10px; padding: 14px 18px; font-size: 14px; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; }
+  footer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1><span class="eu">GDPR</span> Q&amp;A</h1>
+    <p>Semantic search + Claude over the full text of the regulation. Every claim cited as <code>[Article N]</code>, every citation validated against what was actually retrieved.</p>
+  </header>
+
+  <div class="ask-box">
+    <input id="q" type="text" maxlength="2000" placeholder="Ask anything about the GDPR…" autofocus>
+    <button id="go">Ask</button>
+  </div>
+  <div class="examples" id="examples"></div>
+
+  <div class="error-box" id="error"></div>
+
+  <div class="result" id="result">
+    <div class="answer-panel">
+      <div class="label">Answer <span id="model" style="text-transform:none;letter-spacing:0"></span></div>
+      <div class="answer-text" id="answer"></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+    <div class="sources">
+      <h3>Retrieved context</h3>
+      <div id="sources"></div>
+    </div>
+  </div>
+
+  <footer>
+    Answers are informational, not legal advice. Corpus: <a href="https://eur-lex.europa.eu/eli/reg/2016/679/oj" target="_blank" rel="noopener">Regulation (EU) 2016/679</a>, 251 chunks, article-aware.
+  </footer>
+</div>
+
+<script>
+const EXAMPLES = [
+  "How long do I have to report a data breach?",
+  "What is the maximum GDPR fine?",
+  "When do I need a Data Protection Officer?",
+  "Can users demand their data be deleted?",
+  "What are the penalties under the CCPA?",  // out-of-scope: shows honest refusal
+];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Render prose with [Article N] citations as styled chips
+function renderAnswer(text) {
+  return esc(text).replace(/\[Article\s+\d+(?:\(\d+\))?(?:\([a-z]\))?\]/g, (m) => `<span class="cite">${m}</span>`);
+}
+
+EXAMPLES.forEach((q) => {
+  const b = document.createElement("button");
+  b.textContent = q;
+  b.onclick = () => { $("q").value = q; ask(); };
+  $("examples").appendChild(b);
+});
+
+let busy = false;
+
+async function ask() {
+  const question = $("q").value.trim();
+  if (!question || busy) return;
+  busy = true;
+  $("go").disabled = true;
+  $("error").style.display = "none";
+  $("result").classList.add("active");
+  $("answer").innerHTML = '<span class="cursor"></span>';
+  $("sources").innerHTML = "";
+  $("verdict").style.display = "none";
+  $("verdict").innerHTML = "";
+
+  let text = "";
+  try {
+    const res = await fetch("/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, stream: true }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 300)}`);
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = "";
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      // Parse complete SSE frames: "event: X\ndata: {...}\n\n"
+      let idx;
+      while ((idx = buf.indexOf("\n\n")) !== -1) {
+        const frame = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        const event = (frame.match(/^event: (.+)$/m) || [])[1];
+        const data = JSON.parse((frame.match(/^data: (.+)$/m) || [])[1] || "{}");
+        handle(event, data);
+      }
+    }
+  } catch (err) {
+    $("error").textContent = "Request failed — " + err.message;
+    $("error").style.display = "block";
+    $("result").classList.remove("active");
+  } finally {
+    busy = false;
+    $("go").disabled = false;
+  }
+
+  function handle(event, data) {
+    if (event === "sources") {
+      $("sources").innerHTML = data.sources.map((s, i) => {
+        const label = s.article_number === "0" ? "Recitals" : `Article ${s.article_number}`;
+        return `<div class="source-card" style="animation-delay:${i * 40}ms">
+          <div class="top"><span class="art">${label}</span><span class="score">${s.score.toFixed(3)}</span></div>
+          <div class="meter"><i style="width:${Math.round(s.score * 100)}%"></i></div>
+          <div class="page">page ${s.page_number}</div>
+        </div>`;
+      }).join("");
+    } else if (event === "delta") {
+      text += data.text;
+      $("answer").innerHTML = renderAnswer(text) + '<span class="cursor"></span>';
+    } else if (event === "done") {
+      $("answer").innerHTML = renderAnswer(text);
+      const v = $("verdict");
+      v.style.display = "flex";
+      if (data.unsupported_citations.length) {
+        v.innerHTML = `<span class="badge bad">⚠ ${data.unsupported_citations.length} citation(s) not in retrieved context</span>`;
+      } else if (data.citations.length) {
+        v.innerHTML = `<span class="badge ok">✓ all ${data.citations.length} citations grounded in retrieved context</span>`;
+      } else {
+        v.innerHTML = `<span class="badge warn">no citations — outside the corpus</span>`;
+      }
+      data.citations.forEach((a) => {
+        v.innerHTML += `<span class="badge ok" style="opacity:.75">Art ${a}</span>`;
+      });
+    } else if (event === "error") {
+      $("error").textContent = "Server error — " + data.message;
+      $("error").style.display = "block";
+      $("result").classList.remove("active");
+    }
+  }
+}
+
+$("go").onclick = ask;
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter") ask(); });
+</script>
+</body>
+</html>
