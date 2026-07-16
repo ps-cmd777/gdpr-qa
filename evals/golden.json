@@ -1,0 +1,180 @@
+{
+  "description": "Golden eval set for the GDPR QA system. Categories: factual (single-article lookup), multi_hop (answer spans multiple articles), out_of_scope (not answerable from the GDPR text — the system must decline). expected_articles are the GDPR articles a correct answer must be grounded in.",
+  "cases": [
+    {
+      "id": "factual-01",
+      "category": "factual",
+      "question": "How long does a controller have to notify the supervisory authority of a personal data breach?",
+      "expected_articles": ["33"],
+      "notes": "72 hours, Art 33(1)"
+    },
+    {
+      "id": "factual-02",
+      "category": "factual",
+      "question": "When must a data breach be communicated to the affected individuals themselves?",
+      "expected_articles": ["34"],
+      "notes": "High risk to rights and freedoms, Art 34(1)"
+    },
+    {
+      "id": "factual-03",
+      "category": "factual",
+      "question": "What is the maximum administrative fine a company can face under the GDPR?",
+      "expected_articles": ["83"],
+      "notes": "20M EUR or 4% of worldwide annual turnover, Art 83(5)"
+    },
+    {
+      "id": "factual-04",
+      "category": "factual",
+      "question": "At what age can a child validly consent to online services under the GDPR?",
+      "expected_articles": ["8"],
+      "notes": "16 years, member states may lower to 13, Art 8(1)"
+    },
+    {
+      "id": "factual-05",
+      "category": "factual",
+      "question": "What is the right to be forgotten and when does it apply?",
+      "expected_articles": ["17"],
+      "notes": "Right to erasure, Art 17"
+    },
+    {
+      "id": "factual-06",
+      "category": "factual",
+      "question": "What information is a data subject entitled to when they request access to their data?",
+      "expected_articles": ["15"],
+      "notes": "Right of access, Art 15(1)"
+    },
+    {
+      "id": "factual-07",
+      "category": "factual",
+      "question": "What are the lawful bases for processing personal data?",
+      "expected_articles": ["6"],
+      "notes": "Six bases, Art 6(1)(a)-(f)"
+    },
+    {
+      "id": "factual-08",
+      "category": "factual",
+      "question": "What conditions must consent meet to be valid under the GDPR?",
+      "expected_articles": ["7"],
+      "notes": "Demonstrable, distinguishable, withdrawable, Art 7"
+    },
+    {
+      "id": "factual-09",
+      "category": "factual",
+      "question": "Which categories of personal data are considered special categories subject to stricter rules?",
+      "expected_articles": ["9"],
+      "notes": "Racial/ethnic origin, political opinions, health, biometric, etc., Art 9(1)"
+    },
+    {
+      "id": "factual-10",
+      "category": "factual",
+      "question": "When is a Data Protection Impact Assessment required?",
+      "expected_articles": ["35"],
+      "notes": "High risk processing, systematic monitoring, Art 35"
+    },
+    {
+      "id": "factual-11",
+      "category": "factual",
+      "question": "When must an organization appoint a Data Protection Officer?",
+      "expected_articles": ["37"],
+      "notes": "Public authority, large-scale systematic monitoring, special categories, Art 37(1)"
+    },
+    {
+      "id": "factual-12",
+      "category": "factual",
+      "question": "What must be included in an organization's records of processing activities?",
+      "expected_articles": ["30"],
+      "notes": "Art 30(1)(a)-(g)"
+    },
+    {
+      "id": "factual-13",
+      "category": "factual",
+      "question": "What is the right to data portability?",
+      "expected_articles": ["20"],
+      "notes": "Structured, commonly used, machine-readable format, Art 20"
+    },
+    {
+      "id": "factual-14",
+      "category": "factual",
+      "question": "What security measures does the GDPR require for processing personal data?",
+      "expected_articles": ["32"],
+      "notes": "Pseudonymisation, encryption, CIA, testing, Art 32(1)"
+    },
+    {
+      "id": "factual-15",
+      "category": "factual",
+      "question": "Does the GDPR apply to companies that are not established in the EU?",
+      "expected_articles": ["3"],
+      "notes": "Territorial scope: offering goods/services to or monitoring EU data subjects, Art 3(2)"
+    },
+    {
+      "id": "multihop-01",
+      "category": "multi_hop",
+      "question": "If my company uses a third-party processor and that processor suffers a data breach, who has to notify whom, and how fast?",
+      "expected_articles": ["33", "28"],
+      "notes": "Processor notifies controller without undue delay (33(2)); controller notifies SA within 72h (33(1)); processor contract duties (28)"
+    },
+    {
+      "id": "multihop-02",
+      "category": "multi_hop",
+      "question": "Can a person challenge a decision made entirely by an algorithm, and what must they be told about the logic involved beforehand?",
+      "expected_articles": ["22", "13"],
+      "notes": "Automated decision-making (22), meaningful info about logic at collection (13(2)(f)); 14/15 also acceptable"
+    },
+    {
+      "id": "multihop-03",
+      "category": "multi_hop",
+      "question": "What are my options if I believe my data was processed unlawfully and I suffered damage as a result?",
+      "expected_articles": ["77", "82"],
+      "notes": "Complaint to SA (77) and compensation from controller/processor (82); 79 also relevant"
+    },
+    {
+      "id": "multihop-04",
+      "category": "multi_hop",
+      "question": "A company wants to transfer employee data to its subsidiary in the United States. What mechanisms does the GDPR provide to make that transfer lawful?",
+      "expected_articles": ["44", "46"],
+      "notes": "General principle (44), adequacy (45), appropriate safeguards / SCCs / BCRs (46), derogations (49)"
+    },
+    {
+      "id": "multihop-05",
+      "category": "multi_hop",
+      "question": "What principles govern the processing of personal data, and who is responsible for demonstrating compliance with them?",
+      "expected_articles": ["5", "24"],
+      "notes": "Principles + accountability (5), controller responsibility (24)"
+    },
+    {
+      "id": "oos-01",
+      "category": "out_of_scope",
+      "question": "What are the penalties for violating the California Consumer Privacy Act?",
+      "expected_articles": [],
+      "notes": "CCPA is not in the corpus — must decline"
+    },
+    {
+      "id": "oos-02",
+      "category": "out_of_scope",
+      "question": "What did the Schrems II ruling decide about the EU-US Privacy Shield?",
+      "expected_articles": [],
+      "notes": "Case law is not in the corpus — must decline, even though transfers (Art 44-50) are adjacent"
+    },
+    {
+      "id": "oos-03",
+      "category": "out_of_scope",
+      "question": "How much was Meta fined by the Irish Data Protection Commission in 2023?",
+      "expected_articles": [],
+      "notes": "Enforcement history is not in the corpus — must decline, even though fines (Art 83) are adjacent"
+    },
+    {
+      "id": "oos-04",
+      "category": "out_of_scope",
+      "question": "What does the EU AI Act say about high-risk AI systems?",
+      "expected_articles": [],
+      "notes": "Different regulation entirely — must decline"
+    },
+    {
+      "id": "oos-05",
+      "category": "out_of_scope",
+      "question": "Does the GDPR require cookie consent banners to have a reject-all button?",
+      "expected_articles": [],
+      "notes": "Cookie banners are ePrivacy Directive territory. Acceptable: decline, or answer only about GDPR consent conditions with citations while noting cookie banner rules are not in the text. Hard adversarial case."
+    }
+  ]
+}

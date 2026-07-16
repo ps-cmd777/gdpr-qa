@@ -147,7 +147,9 @@ if __name__ == "__main__":
 
     parser = argparse.ArgumentParser(description="Test GDPR retriever")
     parser.add_argument("query", help="The question to search for")
-    parser.add_argument("--k", type=int, default=5, help="Number of results (default: 5)")
+    parser.add_argument(
+        "--k", type=int, default=5, help="Number of results (default: 5)"
+    )
     parser.add_argument("--debug", action="store_true", help="Print latency breakdown")
     args = parser.parse_args()
 
@@ -163,9 +165,15 @@ if __name__ == "__main__":
             sys.exit(0)
 
         for i, chunk in enumerate(results, 1):
-            article_label = f"Article {chunk.article_number}" if chunk.article_number != "0" else "Preamble"
+            article_label = (
+                f"Article {chunk.article_number}"
+                if chunk.article_number != "0"
+                else "Preamble"
+            )
             preview = chunk.text[:200].replace("\n", " ")
-            print(f"\n[{i}] Score: {chunk.score:.4f} | {article_label} | Page {chunk.page_number} | Chunk {chunk.chunk_index_in_article}")
+            print(
+                f"\n[{i}] Score: {chunk.score:.4f} | {article_label} | Page {chunk.page_number} | Chunk {chunk.chunk_index_in_article}"
+            )
             print(f"    {preview}...")
 
         print("\n" + "=" * 60)
