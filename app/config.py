@@ -23,7 +23,14 @@ VOYAGE_API_KEY = os.getenv("VOYAGE_API_KEY")
 # OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 # --- LLM (used for generation, not embeddings) ---
-OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
+GENERATION_MODEL = "claude-opus-4-8"
+# Max output tokens for a generated answer. Answers are a few paragraphs of
+# cited legal prose; 8K leaves ample headroom without risking runaway cost.
+GENERATION_MAX_TOKENS = 8000
+
+# --- Retrieval defaults ---
+DEFAULT_TOP_K = 6
 
 # --- Chunking ---
 CHUNK_SIZE_TOKENS = 500
